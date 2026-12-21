@@ -7,9 +7,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install WDK
         run: |
-          Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/?linkid=2164147" -OutFile wdksetup.exe
-          .\wdksetup.exe /quiet /norestart
-          Start-Sleep -Seconds 120
+          winget install --id Microsoft.WindowsDriverKit --silent --accept-source-agreements --accept-package-agreements
+      - name: Get missing header
+        run: |
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/CoolStar/cbsof/main/da7219/da7219.h" -OutFile da7219.h
       - name: Build
         run: |
           & "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin\MSBuild.exe" rt5682.vcxproj /p:Configuration=Release /p:Platform=x64 /p:WindowsTargetPlatformVersion=10.0.19041.0
