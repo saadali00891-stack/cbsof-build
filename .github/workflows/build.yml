@@ -1,0 +1,20 @@
+name: Build Driver
+on: [push]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install WDK
+        run: |
+          Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/?linkid=2164147" -OutFile wdksetup.exe
+          .\wdksetup.exe /quiet /norestart
+          Start-Sleep -Seconds 120
+      - name: Build
+        run: |
+          & "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin\MSBuild.exe" rt5682.vcxproj /p:Configuration=Release /p:Platform=x64 /p:WindowsTargetPlatformVersion=10.0.19041.0
+      - name: Upload SYS
+        uses: actions/upload-artifact@v4
+        with:
+          name: rt5682-sys
+          path: "**/*.sys"
