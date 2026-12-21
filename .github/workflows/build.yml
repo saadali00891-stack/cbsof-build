@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install WDK
         run: |
-          winget install --id Microsoft.WindowsDriverKit --silent --accept-source-agreements --accept-package-agreements
+          choco install windowsdriverkit10 -y --no-progress
       - name: Get missing header
         run: |
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/CoolStar/cbsof/main/da7219/da7219.h" -OutFile da7219.h
