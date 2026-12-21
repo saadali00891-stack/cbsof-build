@@ -1,0 +1,59 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=Media
+ClassGuid={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%ManufacturerName%
+CatalogFile=rt5682.cat
+DriverVer=12/20/2026,1.0.0.0
+PnpLockdown=1
+
+[DestinationDirs]
+DefaultDestDir = 12
+RT5682_CopyFiles = 12
+
+[SourceDisksNames]
+1=%DiskName%,,,
+
+[SourceDisksFiles]
+rt5682.sys=1,,
+
+[Manufacturer]
+%ManufacturerName%=Standard, NTamd64
+
+[Standard.NTamd64]
+%RT5682.DeviceDesc%=RT5682_Device, ACPI\10EC5682
+%RT5682.DeviceDesc%=RT5682_Device, ACPI\10EC5682\0
+
+[RT5682_Device.NT]
+CopyFiles=RT5682_CopyFiles
+
+[RT5682_Device.NT.HW]
+AddReg=RT5682_AddReg
+
+[RT5682_AddReg]
+HKR,,DeviceCharacteristics,0x10001,0x0100
+
+[RT5682_CopyFiles]
+rt5682.sys
+
+[RT5682_Device.NT.Services]
+AddService=rt5682, 0x00000002, RT5682_Service
+
+[RT5682_Service]
+DisplayName=%RT5682.SvcDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\rt5682.sys
+
+[RT5682_Device.NT.Wdf]
+KmdfService=rt5682, RT5682_WdfSect
+
+[RT5682_WdfSect]
+KmdfLibraryVersion=1.15
+
+[Strings]
+ManufacturerName="Open RT5682"
+DiskName="RT5682 Codec Driver Disk"
+RT5682.DeviceDesc="Realtek RT5682 Headset Codec"
+RT5682.SvcDesc="RT5682 Codec Driver"
