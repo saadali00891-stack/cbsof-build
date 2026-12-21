@@ -5,9 +5,15 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
-      - name: Install WDK
+      - name: Install WDK 19041
         run: |
-          choco install windowsdriverkit10 -y --no-progress
+          curl -L -o wdksetup.exe "https://go.microsoft.com/fwlink/?LinkID=2164147"
+          .\wdksetup.exe /quiet /install
+          Start-Sleep -Seconds 60
+      - name: Get da7219.h
+        run: |
+          curl -L -o da7219.h "https://raw.githubusercontent.com/CoolStar/cbsof/master/da7219/da7219.h"
+          dir
       - name: Build
         run: |
           & "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin\MSBuild.exe" rt5682.vcxproj /p:Configuration=Release /p:Platform=x64 /p:WindowsTargetPlatformVersion=10.0.19041.0
