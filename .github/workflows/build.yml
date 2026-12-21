@@ -2,7 +2,7 @@ name: Build Driver
 on: [push]
 jobs:
   build:
-    runs-on: windows-2022
+    runs-on: windows-2019
     steps:
       - uses: actions/checkout@v4
       - name: Install WDK
@@ -11,8 +11,7 @@ jobs:
           Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\Include" -Recurse -Filter wdm.h | Select-Object FullName
       - name: Build
         run: |
-          $vs = & "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild -property installationPath
-          cmd /c "`"$vs\Common7\Tools\VsDevCmd.bat`" && msbuild rt5682.vcxproj /p:Configuration=Release /p:Platform=x64 /p:WindowsTargetPlatformVersion=10.0.19041.0 /p:AdditionalIncludeDirectories=`"C:\Program Files (x86)\Windows Kits\10\Include\10.0.19041.0\km;C:\Program Files (x86)\Windows Kits\10\Include\10.0.19041.0\shared;C:\Program Files (x86)\Windows Kits\10\Include\10.0.19041.0\um`""
+          & "C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\MSBuild.exe" rt5682.vcxproj /p:Configuration=Release /p:Platform=x64
       - name: Upload SYS
         uses: actions/upload-artifact@v4
         with:
